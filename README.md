@@ -1,182 +1,415 @@
-<a name="readme-top"></a>
+# TRB - Territorio Runner Bikers Web
 
-<div align="center">
-  <img src="./docs/static/img/logo.png" alt="Logo" width="200">
-  <h1 align="center">OpenHands: Code Less, Make More</h1>
+> **Conquista tu espacio, corre y pedalea Canarias**
+
+La primera plataforma web gamificada donde corredores y ciclistas de las Islas Canarias conquistan territorios reales, compiten, socializan y monitorizan su salud de forma inmersiva.
+
+## 🚀 Características Principales
+
+- **🗺️ Conquista Territorial Real**: Calles, senderos y barrios reales de Canarias
+- **🎮 Gamificación Avanzada**: Sistema de puntos, logros, niveles y misiones
+- **👥 Comunidad Competitiva**: Clanes isleños, rankings y eventos masivos
+- **💪 Monitoreo de Salud**: Integración con wearables y análisis IA
+- **🏝️ Identidad Canaria**: Inspirado en la bandera y cultura local
+- **📱 PWA Optimizada**: Experiencia móvil nativa en el navegador
+
+## 🛠️ Stack Tecnológico
+
+### Frontend
+- **Next.js 14** - Framework React con App Router
+- **TypeScript** - Tipado estático
+- **Tailwind CSS** - Estilos utilitarios
+- **Framer Motion** - Animaciones fluidas
+- **Radix UI** - Componentes accesibles
+- **Zustand** - Gestión de estado
+- **React Query** - Gestión de datos del servidor
+
+### Backend & Servicios
+- **Firebase Auth** - Autenticación
+- **Firestore** - Base de datos NoSQL
+- **Firebase Storage** - Almacenamiento de archivos
+- **Firebase Realtime Database** - Datos en tiempo real
+- **Google Maps API** - Mapas y geolocalización
+- **Vercel** - Despliegue y hosting
+
+### Integraciones
+- **Apple HealthKit** - Datos de salud iOS
+- **Google Fit** - Datos de salud Android
+- **Strava API** - Sincronización de actividades
+- **Garmin Connect** - Dispositivos wearables
+- **OneSignal** - Notificaciones push
+
+## 📦 Instalación y Configuración
+
+### Prerrequisitos
+- Node.js 18+ 
+- npm 8+
+- Cuenta de Firebase
+- API Key de Google Maps
+
+### 1. Clonar el repositorio
+```bash
+git clone https://github.com/trb-canarias/territorio-runner-bikers-web.git
+cd territorio-runner-bikers-web
+```
+
+### 2. Instalar dependencias
+```bash
+npm install
+```
+
+### 3. Configurar variables de entorno
+```bash
+cp .env.example .env.local
+```
+
+Edita `.env.local` con tus credenciales:
+```env
+# Firebase Configuration
+NEXT_PUBLIC_FIREBASE_API_KEY=tu-api-key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=tu-proyecto.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=tu-proyecto-id
+# ... más variables
+
+# Google Maps
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=tu-google-maps-key
+
+# Firebase Admin (para APIs)
+FIREBASE_ADMIN_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\ntu-private-key\n-----END PRIVATE KEY-----\n"
+FIREBASE_ADMIN_CLIENT_EMAIL=firebase-adminsdk-xxxxx@tu-proyecto.iam.gserviceaccount.com
+```
+
+### 4. Configurar Firebase
+1. Crea un proyecto en [Firebase Console](https://console.firebase.google.com)
+2. Habilita Authentication (Email/Password, Google, Apple)
+3. Crea una base de datos Firestore
+4. Configura Storage
+5. Genera credenciales de Admin SDK
+
+### 5. Configurar Google Maps
+1. Ve a [Google Cloud Console](https://console.cloud.google.com)
+2. Habilita Maps JavaScript API
+3. Crea una API Key
+4. Configura restricciones de dominio
+
+### 6. Ejecutar en desarrollo
+```bash
+npm run dev
+```
+
+La aplicación estará disponible en `http://localhost:3000`
+
+## 🚀 Despliegue en Vercel
+
+### Despliegue Automático
+1. Conecta tu repositorio a Vercel
+2. Configura las variables de entorno en Vercel Dashboard
+3. El despliegue se ejecutará automáticamente
+
+### Despliegue Manual
+```bash
+# Instalar Vercel CLI
+npm i -g vercel
+
+# Desplegar
+vercel --prod
+```
+
+### Variables de Entorno en Vercel
+Configura estas variables en Vercel Dashboard:
+- `NEXT_PUBLIC_FIREBASE_API_KEY`
+- `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
+- `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
+- `FIREBASE_ADMIN_PRIVATE_KEY`
+- `FIREBASE_ADMIN_CLIENT_EMAIL`
+- `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`
+
+## 📁 Estructura del Proyecto
+
+```
+territorio-runner-bikers-web/
+├── src/
+│   ├── app/                    # App Router (Next.js 14)
+│   │   ├── api/               # API Routes
+│   │   ├── dashboard/         # Dashboard pages
+│   │   ├── auth/              # Authentication pages
+│   │   └── globals.css        # Global styles
+│   ├── components/            # React components
+│   │   ├── ui/               # Base UI components
+│   │   ├── layout/           # Layout components
+│   │   ├── sections/         # Page sections
+│   │   └── providers/        # Context providers
+│   ├── lib/                   # Utilities and configurations
+│   │   ├── firebase.ts       # Firebase client config
+│   │   ├── firebase-admin.ts # Firebase admin config
+│   │   └── utils.ts          # Helper functions
+│   ├── hooks/                 # Custom React hooks
+│   ├── store/                 # State management
+│   ├── types/                 # TypeScript definitions
+│   └── styles/                # Additional styles
+├── public/                    # Static assets
+│   ├── images/               # Images and graphics
+│   ├── icons/                # App icons
+│   └── manifest.json         # PWA manifest
+├── api/                       # External API integrations
+├── docs/                      # Documentation
+└── deployment/                # Deployment scripts
+```
+
+## 🎨 Guía de Estilos
+
+### Colores de Marca
+```css
+/* TRB Brand Colors */
+--trb-primary-blue: #0033A0;
+--trb-secondary-blue: #0057C2;
+--trb-primary-yellow: #FFD700;
+--trb-secondary-yellow: #FFDC00;
+--trb-text-primary: #1A1A1A;
+--trb-background-primary: #FFFFFF;
+--trb-neutral-gray: #F2F2F2;
+```
+
+### Tipografías
+- **Títulos**: Montserrat (Bold, SemiBold)
+- **Texto**: Roboto (Regular, Medium)
+- **Monospace**: JetBrains Mono
+
+### Componentes Personalizados
+```tsx
+// Botón primario
+<button className="trb-button-primary">
+  Conquistar Territorio
+</button>
+
+// Card con estilo TRB
+<div className="trb-card">
+  <h3 className="trb-text-gradient">Título</h3>
 </div>
 
-
-<div align="center">
-  <a href="https://github.com/All-Hands-AI/OpenHands/graphs/contributors"><img src="https://img.shields.io/github/contributors/All-Hands-AI/OpenHands?style=for-the-badge&color=blue" alt="Contributors"></a>
-  <a href="https://github.com/All-Hands-AI/OpenHands/stargazers"><img src="https://img.shields.io/github/stars/All-Hands-AI/OpenHands?style=for-the-badge&color=blue" alt="Stargazers"></a>
-  <a href="https://github.com/All-Hands-AI/OpenHands/blob/main/LICENSE"><img src="https://img.shields.io/github/license/All-Hands-AI/OpenHands?style=for-the-badge&color=blue" alt="MIT License"></a>
-  <br/>
-  <a href="https://dub.sh/openhands"><img src="https://img.shields.io/badge/Slack-Join%20Us-red?logo=slack&logoColor=white&style=for-the-badge" alt="Join our Slack community"></a>
-  <a href="https://discord.gg/ESHStjSjD4"><img src="https://img.shields.io/badge/Discord-Join%20Us-purple?logo=discord&logoColor=white&style=for-the-badge" alt="Join our Discord community"></a>
-  <a href="https://github.com/All-Hands-AI/OpenHands/blob/main/CREDITS.md"><img src="https://img.shields.io/badge/Project-Credits-blue?style=for-the-badge&color=FFE165&logo=github&logoColor=white" alt="Credits"></a>
-  <br/>
-  <a href="https://docs.all-hands.dev/usage/getting-started"><img src="https://img.shields.io/badge/Documentation-000?logo=googledocs&logoColor=FFE165&style=for-the-badge" alt="Check out the documentation"></a>
-  <a href="https://arxiv.org/abs/2407.16741"><img src="https://img.shields.io/badge/Paper%20on%20Arxiv-000?logoColor=FFE165&logo=arxiv&style=for-the-badge" alt="Paper on Arxiv"></a>
-  <a href="https://docs.google.com/spreadsheets/d/1wOUdFCMyY6Nt0AIqF705KN4JKOWgeI4wUGUP60krXXs/edit?gid=0#gid=0"><img src="https://img.shields.io/badge/Benchmark%20score-000?logoColor=FFE165&logo=huggingface&style=for-the-badge" alt="Evaluation Benchmark Score"></a>
-
-  <!-- Keep these links. Translations will automatically update with the README. -->
-  <a href="https://www.readme-i18n.com/All-Hands-AI/OpenHands?lang=de">Deutsch</a> |
-  <a href="https://www.readme-i18n.com/All-Hands-AI/OpenHands?lang=es">Español</a> |
-  <a href="https://www.readme-i18n.com/All-Hands-AI/OpenHands?lang=fr">français</a> |
-  <a href="https://www.readme-i18n.com/All-Hands-AI/OpenHands?lang=ja">日本語</a> |
-  <a href="https://www.readme-i18n.com/All-Hands-AI/OpenHands?lang=ko">한국어</a> |
-  <a href="https://www.readme-i18n.com/All-Hands-AI/OpenHands?lang=pt">Português</a> |
-  <a href="https://www.readme-i18n.com/All-Hands-AI/OpenHands?lang=ru">Русский</a> |
-  <a href="https://www.readme-i18n.com/All-Hands-AI/OpenHands?lang=zh">中文</a>
-
-  <hr>
+// Gradiente de marca
+<div className="trb-gradient-primary">
+  Contenido con gradiente
 </div>
-
-Welcome to OpenHands (formerly OpenDevin), a platform for software development agents powered by AI.
-
-OpenHands agents can do anything a human developer can: modify code, run commands, browse the web,
-call APIs, and yes—even copy code snippets from StackOverflow.
-
-Learn more at [docs.all-hands.dev](https://docs.all-hands.dev), or [sign up for OpenHands Cloud](https://app.all-hands.dev) to get started.
-
-> [!IMPORTANT]
-> Using OpenHands for work? We'd love to chat! Fill out
-> [this short form](https://docs.google.com/forms/d/e/1FAIpQLSet3VbGaz8z32gW9Wm-Grl4jpt5WgMXPgJ4EDPVmCETCBpJtQ/viewform)
-> to join our Design Partner program, where you'll get early access to commercial features and the opportunity to provide input on our product roadmap.
-
-![App screenshot](./docs/static/img/screenshot.png)
-
-## ☁️ OpenHands Cloud
-The easiest way to get started with OpenHands is on [OpenHands Cloud](https://app.all-hands.dev),
-which comes with $20 in free credits for new users.
-
-## 💻 Running OpenHands Locally
-
-### Option 1: CLI Launcher (Recommended)
-
-The easiest way to run OpenHands locally is using the CLI launcher with [uv](https://docs.astral.sh/uv/). This provides better isolation from your current project's virtual environment and is required for OpenHands' default MCP servers.
-
-**Install uv** (if you haven't already):
-
-See the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/) for the latest installation instructions for your platform.
-
-**Launch OpenHands**:
-```bash
-# Launch the GUI server
-uvx --python 3.12 --from openhands-ai openhands serve
-
-# Or launch the CLI
-uvx --python 3.12 --from openhands-ai openhands
 ```
 
-You'll find OpenHands running at [http://localhost:3000](http://localhost:3000) (for GUI mode)!
-
-### Option 2: Docker
-
-<details>
-<summary>Click to expand Docker command</summary>
-
-You can also run OpenHands directly with Docker:
+## 🔧 Scripts Disponibles
 
 ```bash
-docker pull docker.all-hands.dev/all-hands-ai/runtime:0.56-nikolaik
+# Desarrollo
+npm run dev              # Servidor de desarrollo
+npm run build            # Build de producción
+npm run start            # Servidor de producción
+npm run lint             # Linting con ESLint
+npm run type-check       # Verificación de tipos
 
-docker run -it --rm --pull=always \
-    -e SANDBOX_RUNTIME_CONTAINER_IMAGE=docker.all-hands.dev/all-hands-ai/runtime:0.56-nikolaik \
-    -e LOG_ALL_EVENTS=true \
-    -v /var/run/docker.sock:/var/run/docker.sock \
-    -v ~/.openhands:/.openhands \
-    -p 3000:3000 \
-    --add-host host.docker.internal:host-gateway \
-    --name openhands-app \
-    docker.all-hands.dev/all-hands-ai/openhands:0.56
+# Testing
+npm run test             # Ejecutar tests
+npm run test:watch       # Tests en modo watch
+npm run test:coverage    # Coverage de tests
+
+# Análisis
+npm run analyze          # Análisis del bundle
 ```
 
-</details>
+## 🧪 Testing
 
-> **Note**: If you used OpenHands before version 0.44, you may want to run `mv ~/.openhands-state ~/.openhands` to migrate your conversation history to the new location.
+### Configuración de Tests
+- **Jest** - Framework de testing
+- **Testing Library** - Utilities para React
+- **MSW** - Mock Service Worker para APIs
 
-> [!WARNING]
-> On a public network? See our [Hardened Docker Installation Guide](https://docs.all-hands.dev/usage/runtimes/docker#hardened-docker-installation)
-> to secure your deployment by restricting network binding and implementing additional security measures.
+### Ejecutar Tests
+```bash
+# Todos los tests
+npm run test
 
-### Getting Started
+# Tests específicos
+npm run test -- --testNamePattern="Auth"
 
-When you open the application, you'll be asked to choose an LLM provider and add an API key.
-[Anthropic's Claude Sonnet 4](https://www.anthropic.com/api) (`anthropic/claude-sonnet-4-20250514`)
-works best, but you have [many options](https://docs.all-hands.dev/usage/llms).
-
-See the [Running OpenHands](https://docs.all-hands.dev/usage/installation) guide for
-system requirements and more information.
-
-## 💡 Other ways to run OpenHands
-
-> [!WARNING]
-> OpenHands is meant to be run by a single user on their local workstation.
-> It is not appropriate for multi-tenant deployments where multiple users share the same instance. There is no built-in authentication, isolation, or scalability.
->
-> If you're interested in running OpenHands in a multi-tenant environment, check out the source-available, commercially-licensed
-> [OpenHands Cloud Helm Chart](https://github.com/all-Hands-AI/OpenHands-cloud)
-
-You can [connect OpenHands to your local filesystem](https://docs.all-hands.dev/usage/runtimes/docker#connecting-to-your-filesystem),
-interact with it via a [friendly CLI](https://docs.all-hands.dev/usage/how-to/cli-mode),
-run OpenHands in a scriptable [headless mode](https://docs.all-hands.dev/usage/how-to/headless-mode),
-or run it on tagged issues with [a github action](https://docs.all-hands.dev/usage/how-to/github-action).
-
-Visit [Running OpenHands](https://docs.all-hands.dev/usage/installation) for more information and setup instructions.
-
-If you want to modify the OpenHands source code, check out [Development.md](https://github.com/All-Hands-AI/OpenHands/blob/main/Development.md).
-
-Having issues? The [Troubleshooting Guide](https://docs.all-hands.dev/usage/troubleshooting) can help.
-
-## 📖 Documentation
-
-To learn more about the project, and for tips on using OpenHands,
-check out our [documentation](https://docs.all-hands.dev/usage/getting-started).
-
-There you'll find resources on how to use different LLM providers,
-troubleshooting resources, and advanced configuration options.
-
-## 🤝 How to Join the Community
-
-OpenHands is a community-driven project, and we welcome contributions from everyone. We do most of our communication
-through Slack, so this is the best place to start, but we also are happy to have you contact us on Discord or Github:
-
-- [Join our Slack workspace](https://dub.sh/openhands) - Here we talk about research, architecture, and future development.
-- [Join our Discord server](https://discord.gg/ESHStjSjD4) - This is a community-run server for general discussion, questions, and feedback.
-- [Read or post Github Issues](https://github.com/All-Hands-AI/OpenHands/issues) - Check out the issues we're working on, or add your own ideas.
-
-See more about the community in [COMMUNITY.md](./COMMUNITY.md) or find details on contributing in [CONTRIBUTING.md](./CONTRIBUTING.md).
-
-## 📈 Progress
-
-See the monthly OpenHands roadmap [here](https://github.com/orgs/All-Hands-AI/projects/1) (updated at the maintainer's meeting at the end of each month).
-
-<p align="center">
-  <a href="https://star-history.com/#All-Hands-AI/OpenHands&Date">
-    <img src="https://api.star-history.com/svg?repos=All-Hands-AI/OpenHands&type=Date" width="500" alt="Star History Chart">
-  </a>
-</p>
-
-## 📜 License
-
-Distributed under the MIT License, with the exception of the `enterprise/` folder. See [`LICENSE`](./LICENSE) for more information.
-
-## 🙏 Acknowledgements
-
-OpenHands is built by a large number of contributors, and every contribution is greatly appreciated! We also build upon other open source projects, and we are deeply thankful for their work.
-
-For a list of open source projects and licenses used in OpenHands, please see our [CREDITS.md](./CREDITS.md) file.
-
-## 📚 Cite
-
+# Coverage
+npm run test:coverage
 ```
-@inproceedings{
-  wang2025openhands,
-  title={OpenHands: An Open Platform for {AI} Software Developers as Generalist Agents},
-  author={Xingyao Wang and Boxuan Li and Yufan Song and Frank F. Xu and Xiangru Tang and Mingchen Zhuge and Jiayi Pan and Yueqi Song and Bowen Li and Jaskirat Singh and Hoang H. Tran and Fuqiang Li and Ren Ma and Mingzhang Zheng and Bill Qian and Yanjun Shao and Niklas Muennighoff and Yizhe Zhang and Binyuan Hui and Junyang Lin and Robert Brennan and Hao Peng and Heng Ji and Graham Neubig},
-  booktitle={The Thirteenth International Conference on Learning Representations},
-  year={2025},
-  url={https://openreview.net/forum?id=OJd3ayDDoF}
+
+## 📱 PWA (Progressive Web App)
+
+La aplicación está configurada como PWA con:
+- **Service Worker** - Caché offline
+- **Web App Manifest** - Instalación en dispositivos
+- **Push Notifications** - Notificaciones nativas
+- **Offline Support** - Funcionalidad sin conexión
+
+### Instalar como App
+1. Abre la web en Chrome/Safari
+2. Busca el ícono "Instalar" en la barra de direcciones
+3. Sigue las instrucciones de instalación
+
+## 🔒 Seguridad
+
+### Medidas Implementadas
+- **HTTPS Obligatorio** - Certificados SSL
+- **CSP Headers** - Content Security Policy
+- **CORS Configurado** - Cross-Origin Resource Sharing
+- **Rate Limiting** - Límites de peticiones
+- **Input Sanitization** - Validación de datos
+- **JWT Tokens** - Autenticación segura
+
+### Firebase Security Rules
+```javascript
+// Ejemplo de reglas de Firestore
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can only access their own data
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Territories are public for reading
+    match /territories/{territoryId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
 }
 ```
+
+## 📊 Analytics y Monitoreo
+
+### Herramientas Configuradas
+- **Firebase Analytics** - Eventos de usuario
+- **Google Analytics 4** - Métricas web
+- **Vercel Analytics** - Performance
+- **Sentry** - Error tracking
+- **Firebase Performance** - Monitoreo de rendimiento
+
+### Eventos Personalizados
+```typescript
+// Ejemplo de tracking de eventos
+import { logEvent } from 'firebase/analytics'
+
+// Conquista de territorio
+logEvent(analytics, 'territory_conquer', {
+  territory_id: 'gran-canaria-vegueta-001',
+  user_level: 15,
+  points_earned: 150
+})
+
+// Unión a clan
+logEvent(analytics, 'clan_join', {
+  clan_id: 'runners-canarios',
+  clan_level: 12
+})
+```
+
+## 🌍 Internacionalización (i18n)
+
+### Idiomas Soportados
+- **Español (es)** - Idioma principal
+- **Inglés (en)** - Para turistas
+- **Alemán (de)** - Mercado turístico importante
+
+### Configuración
+```typescript
+// next-i18next.config.js
+module.exports = {
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en', 'de'],
+  },
+}
+```
+
+## 🤝 Contribución
+
+### Proceso de Contribución
+1. Fork el repositorio
+2. Crea una rama feature (`git checkout -b feature/nueva-funcionalidad`)
+3. Commit tus cambios (`git commit -am 'Añadir nueva funcionalidad'`)
+4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
+5. Crea un Pull Request
+
+### Estándares de Código
+- **ESLint** - Linting automático
+- **Prettier** - Formateo de código
+- **Husky** - Git hooks
+- **Conventional Commits** - Formato de commits
+
+### Commit Messages
+```bash
+feat: añadir sistema de conquista territorial
+fix: corregir error en autenticación
+docs: actualizar README con instrucciones
+style: mejorar estilos de botones
+refactor: optimizar componente de mapa
+test: añadir tests para API de territorios
+```
+
+## 📞 Soporte y Contacto
+
+### Equipo TRB
+- **Email**: dev@trb-canarias.com
+- **Discord**: [Servidor TRB](https://discord.gg/trb-canarias)
+- **GitHub**: [Issues](https://github.com/trb-canarias/territorio-runner-bikers-web/issues)
+- **Documentación**: [docs.trb-canarias.com](https://docs.trb-canarias.com)
+
+### Reportar Bugs
+1. Busca si el bug ya está reportado
+2. Crea un nuevo issue con:
+   - Descripción detallada
+   - Pasos para reproducir
+   - Screenshots si aplica
+   - Información del navegador/dispositivo
+
+### Solicitar Funcionalidades
+1. Revisa el roadmap actual
+2. Crea un issue con etiqueta `enhancement`
+3. Describe la funcionalidad y su valor
+4. Incluye mockups si es posible
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia MIT. Ver el archivo [LICENSE](LICENSE) para más detalles.
+
+## 🙏 Agradecimientos
+
+- **Gobierno de Canarias** - Apoyo institucional
+- **Turismo de Canarias** - Colaboración estratégica
+- **Federación Canaria de Atletismo** - Asesoramiento deportivo
+- **Comunidad Open Source** - Herramientas y librerías
+- **Beta Testers** - Feedback invaluable
+
+---
+
+## 🗺️ Roadmap
+
+### Q1 2025 - MVP
+- [x] Autenticación y perfiles
+- [x] Sistema de mapas básico
+- [x] Conquista territorial
+- [x] Gamificación inicial
+- [ ] Beta pública en Gran Canaria
+
+### Q2 2025 - Expansión
+- [ ] Todas las Islas Canarias
+- [ ] Clanes y competiciones
+- [ ] Integración con wearables
+- [ ] App móvil nativa
+
+### Q3 2025 - Crecimiento
+- [ ] 10,000 usuarios activos
+- [ ] Eventos oficiales
+- [ ] Partnerships comerciales
+- [ ] Monetización premium
+
+### Q4 2025 - Escalado
+- [ ] Expansión península
+- [ ] API pública
+- [ ] Realidad aumentada
+- [ ] Inteligencia artificial
+
+---
+
+**¡Únete a la conquista de Canarias! 🏝️🏃‍♂️🚴‍♀️**
+
+*Hecho con ❤️ en Las Palmas de Gran Canaria*
