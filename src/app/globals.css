@@ -1,0 +1,435 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TRB - Territorio Runner Bikers Global Styles */
+
+@layer base {
+  :root {
+    /* TRB Brand Colors */
+    --trb-primary-blue: 0 51 160;
+    --trb-secondary-blue: 0 87 194;
+    --trb-primary-yellow: 255 215 0;
+    --trb-secondary-yellow: 255 220 0;
+    --trb-text-primary: 26 26 26;
+    --trb-background-primary: 255 255 255;
+    --trb-neutral-gray: 242 242 242;
+    
+    /* Shadcn/ui CSS Variables */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 228 100% 31%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 51 100% 50%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 228 100% 31%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 213 100% 38%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 52 100% 50%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 213 100% 38%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+  
+  /* Selection styles */
+  ::selection {
+    @apply bg-trb-blue-600 text-white;
+  }
+  
+  ::-moz-selection {
+    @apply bg-trb-blue-600 text-white;
+  }
+}
+
+@layer components {
+  /* TRB Custom Components */
+  .trb-container {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .trb-card {
+    @apply bg-card text-card-foreground rounded-lg border shadow-soft;
+  }
+  
+  .trb-button-primary {
+    @apply bg-trb-blue-600 hover:bg-trb-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 shadow-medium hover:shadow-strong;
+  }
+  
+  .trb-button-secondary {
+    @apply bg-trb-yellow-500 hover:bg-trb-yellow-600 text-trb-gray-900 font-semibold py-2 px-4 rounded-lg transition-colors duration-200 shadow-medium hover:shadow-strong;
+  }
+  
+  .trb-button-outline {
+    @apply border-2 border-trb-blue-600 text-trb-blue-600 hover:bg-trb-blue-600 hover:text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200;
+  }
+  
+  .trb-input {
+    @apply w-full px-3 py-2 border border-input bg-background rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all duration-200;
+  }
+  
+  .trb-gradient-primary {
+    background: linear-gradient(135deg, rgb(var(--trb-primary-blue)) 0%, rgb(var(--trb-secondary-blue)) 100%);
+  }
+  
+  .trb-gradient-secondary {
+    background: linear-gradient(135deg, rgb(var(--trb-primary-yellow)) 0%, rgb(var(--trb-secondary-yellow)) 100%);
+  }
+  
+  .trb-gradient-conquest {
+    background: linear-gradient(135deg, rgb(var(--trb-primary-blue)) 0%, rgb(var(--trb-primary-yellow)) 100%);
+  }
+  
+  .trb-text-gradient {
+    background: linear-gradient(135deg, rgb(var(--trb-primary-blue)) 0%, rgb(var(--trb-primary-yellow)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Territory visualization */
+  .territory-conquered {
+    @apply bg-territory-conquered border-trb-blue-600;
+  }
+  
+  .territory-free {
+    @apply bg-territory-free border-trb-gray-300;
+  }
+  
+  .territory-disputed {
+    @apply bg-territory-disputed border-trb-yellow-500 animate-territory-pulse;
+  }
+  
+  .territory-defended {
+    @apply bg-territory-defended border-trb-blue-700;
+  }
+  
+  /* Activity type indicators */
+  .activity-running {
+    @apply bg-activity-running text-white;
+  }
+  
+  .activity-cycling {
+    @apply bg-activity-cycling text-white;
+  }
+  
+  .activity-hybrid {
+    @apply bg-activity-hybrid text-white;
+  }
+  
+  /* Ranking badges */
+  .ranking-gold {
+    @apply bg-ranking-gold text-trb-gray-900;
+  }
+  
+  .ranking-silver {
+    @apply bg-ranking-silver text-trb-gray-900;
+  }
+  
+  .ranking-bronze {
+    @apply bg-ranking-bronze text-white;
+  }
+  
+  /* Loading states */
+  .trb-skeleton {
+    @apply animate-pulse bg-muted rounded;
+  }
+  
+  .trb-shimmer {
+    @apply relative overflow-hidden;
+  }
+  
+  .trb-shimmer::after {
+    @apply absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-gradient-to-r from-transparent via-white/60 to-transparent;
+    content: '';
+  }
+  
+  /* Glass morphism effect */
+  .trb-glass {
+    @apply backdrop-blur-md bg-white/10 border border-white/20;
+  }
+  
+  .trb-glass-dark {
+    @apply backdrop-blur-md bg-black/10 border border-black/20;
+  }
+  
+  /* Floating action button */
+  .trb-fab {
+    @apply fixed bottom-6 right-6 w-14 h-14 bg-trb-blue-600 hover:bg-trb-blue-700 text-white rounded-full shadow-fab hover:shadow-strong transition-all duration-300 flex items-center justify-center z-50;
+  }
+  
+  /* Map styles */
+  .trb-map-container {
+    @apply w-full h-full rounded-lg overflow-hidden shadow-medium;
+  }
+  
+  .trb-map-overlay {
+    @apply absolute inset-0 pointer-events-none;
+  }
+  
+  .trb-map-control {
+    @apply absolute bg-white/90 backdrop-blur-sm rounded-lg shadow-medium p-2 m-2;
+  }
+  
+  /* Achievement badges */
+  .trb-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .trb-badge-success {
+    @apply bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300;
+  }
+  
+  .trb-badge-warning {
+    @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300;
+  }
+  
+  .trb-badge-error {
+    @apply bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300;
+  }
+  
+  .trb-badge-info {
+    @apply bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300;
+  }
+  
+  /* Progress bars */
+  .trb-progress {
+    @apply w-full bg-muted rounded-full h-2 overflow-hidden;
+  }
+  
+  .trb-progress-bar {
+    @apply h-full transition-all duration-500 ease-out;
+  }
+  
+  .trb-progress-primary {
+    @apply trb-gradient-primary;
+  }
+  
+  .trb-progress-secondary {
+    @apply trb-gradient-secondary;
+  }
+  
+  /* Notification styles */
+  .trb-notification {
+    @apply fixed top-4 right-4 max-w-sm bg-white dark:bg-gray-800 rounded-lg shadow-strong border p-4 z-50 animate-slide-in-right;
+  }
+  
+  .trb-notification-success {
+    @apply border-green-500 bg-green-50 dark:bg-green-900/20;
+  }
+  
+  .trb-notification-error {
+    @apply border-red-500 bg-red-50 dark:bg-red-900/20;
+  }
+  
+  .trb-notification-warning {
+    @apply border-yellow-500 bg-yellow-50 dark:bg-yellow-900/20;
+  }
+  
+  .trb-notification-info {
+    @apply border-blue-500 bg-blue-50 dark:bg-blue-900/20;
+  }
+}
+
+@layer utilities {
+  /* Custom utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Custom focus styles */
+  .focus-visible-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+  
+  /* Safe area utilities for mobile */
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .safe-left {
+    padding-left: env(safe-area-inset-left);
+  }
+  
+  .safe-right {
+    padding-right: env(safe-area-inset-right);
+  }
+  
+  /* Aspect ratio utilities */
+  .aspect-map {
+    aspect-ratio: 16 / 9;
+  }
+  
+  .aspect-card {
+    aspect-ratio: 4 / 3;
+  }
+  
+  .aspect-avatar {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* Custom keyframes for TRB-specific animations */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes conquest-celebration {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes territory-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  body {
+    -webkit-print-color-adjust: exact;
+    color-adjust: exact;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .trb-button-primary {
+    @apply border-2 border-current;
+  }
+  
+  .trb-card {
+    @apply border-2;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus styles for keyboard navigation */
+@media (prefers-reduced-motion: no-preference) {
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+/* Custom selection for different elements */
+.trb-logo::selection {
+  @apply bg-trb-yellow-500 text-trb-blue-600;
+}
+
+.trb-heading::selection {
+  @apply bg-trb-blue-600 text-white;
+}
